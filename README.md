@@ -2,6 +2,8 @@
 
 A personal portfolio website created to introduce myself, showcase my projects and skills, and share my journey in robotics and artificial intelligence.
 
+![MIA Repository Checks](https://github.com/boutalebimen317-stack/Mia-web/actions/workflows/checks.yml/badge.svg)
+
 ## Explore my portfolio
 
 **[MIA® — Robotics & Creative Engineering](https://mia-cyan-delta.vercel.app)**
