@@ -1,0 +1,44 @@
+
+name: MIA Repository Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  repository-check:
+    name: Check repository files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required files
+        run: |
+          files=(
+            "index.html"
+            "explore.html"
+            "style.css"
+            "explore.css"
+            "script.js"
+            "README.md"
+            "mia-logo.png"
+            "LICENSE"
+          )
+
+          for file in "${files[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty file: $file"
+              exit 1
+            fi
+            echo "Found: $file"
+          done
+
+      - name: Verify README references
+        run: |
+          grep -Fq "mia-logo.png" README.md
+          grep -Fq "https://mia-cyan-delta.vercel.app" README.md
+          echo "README references verified."
