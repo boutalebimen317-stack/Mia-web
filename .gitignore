@@ -1,0 +1,9 @@
+# Editor settings
+.vscode/
+
+# Unfinished redesign
+mia-cinema-final/
+
+# Operating system files
+.DS_Store
+Thumbs.db
