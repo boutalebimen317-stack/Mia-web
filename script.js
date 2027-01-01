@@ -18,7 +18,7 @@ const projects = [
             "A robotics project focused on autonomous navigation, control, obstacle avoidance and simulation.",
         image: "https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1200&q=85",
         visual: "MOTION / 02",
-        link: "https://github.com/boutalebimen317-stack"
+        link: "https://github.com/boutalebimen317-stack/Robopilot-"
     },
     {
         number: "03",
@@ -28,36 +28,65 @@ const projects = [
             "A desktop companion built with Rust, bringing local interaction and a distinct personality into a small digital experience.",
         image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
         visual: "COMPANION / 03",
-        link: "https://github.com/boutalebimen317-stack"
+        link: "https://github.com/boutalebimen317-stack/chirou_rob-"
     }
 ];
 
 const projectList = document.querySelector("#project-list");
 
-projects.forEach((project) => {
-    const card = document.createElement("article");
-    card.className = "project-card";
+if (projectList) {
+    projects.forEach((project) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
 
-    card.innerHTML = `
-        <div class="project-image">
-            <img src="${project.image}" alt="${project.name}" loading="lazy">
-            <div class="project-overlay">
-                <span>${project.visual}</span>
+        card.innerHTML = `
+            <div class="project-image">
+                <img
+                    src="${project.image}"
+                    alt="${project.name}"
+                    loading="lazy"
+                >
+
+                <div class="project-overlay">
+                    <span>${project.visual}</span>
+                </div>
             </div>
-        </div>
 
-        <div class="project-meta">
-            <span>${project.category}</span>
-            <span>NO. ${project.number}</span>
-        </div>
+            <div class="project-meta">
+                <span>${project.category}</span>
+                <span>NO. ${project.number}</span>
+            </div>
 
-        <h3>${project.name}</h3>
-        <p>${project.description}</p>
+            <h3>${project.name}</h3>
 
-        <a href="${project.link}" target="_blank" rel="noopener noreferrer">
-            EXPLORE PROJECT <span>↗</span>
-        </a>
-    `;
+            <p>${project.description}</p>
 
-    projectList.appendChild(card);
-});
+            <a
+                href="${project.link}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View ${project.name} GitHub repository"
+            >
+                VIEW REPOSITORY <span>↗</span>
+            </a>
+        `;
+
+        projectList.appendChild(card);
+    });
+}
+
+/* TRANSPARENT SCROLLING NAVIGATION */
+
+const header = document.querySelector(".header");
+
+if (header) {
+    const updateHeader = () => {
+        header.classList.toggle("scrolled", window.scrollY > 40);
+    };
+
+    window.addEventListener("scroll", updateHeader, {
+        passive: true
+    });
+
+    updateHeader();
+}
